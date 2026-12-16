@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/compare/v0.2.1...v0.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-devkit to 0.39 ([#21](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/issues/21)) ([dff24f1](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/commit/dff24f12cd4ef0abf8d6099891b1fbd90a0a65af))
+
 ## [0.2.1](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/compare/v0.2.0...v0.2.1) (2026-11-16)
 
 
