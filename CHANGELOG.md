@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/compare/v0.2.2...v0.2.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* show calls and meetings created by the API in the calendar ([#28](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/issues/28)) ([f1a9b7d](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/commit/f1a9b7dea0f488de288f35859b36d07e95b7a9d7))
+
 ## [0.2.2](https://github.com/david-grosskost/suitecrm-ext-upstream-fixes/compare/v0.2.1...v0.2.2) (2026-12-16)
 
 
