@@ -1,7 +1,8 @@
 # Fonctionnement
 
-Chaque correctif est un hook `after_entry_point` de SuiteCRM (lancé une fois SuiteCRM
-chargé, avant qu'il traite la requête) qui appelle une classe testée sans SuiteCRM.
+Chaque correctif est un hook de SuiteCRM qui appelle une classe testée sans SuiteCRM :
+`after_entry_point` (une fois SuiteCRM chargé, avant qu'il traite la requête) pour les deux
+premiers, `after_save` (après l'enregistrement d'une fiche) pour le dernier.
 
 ## Fichiers
 
@@ -10,6 +11,8 @@ chargé, avant qu'il traite la requête) qui appelle une classe testée sans Sui
 | `legacy/Extension/application/Ext/LogicHooks/upstream-fixes.php` | déclare les hooks, dans l'ordre |
 | `legacy/include/upstream-fixes/EmptyEntryPoint.php` | correctif du changement de mot de passe |
 | `legacy/include/upstream-fixes/PostedSettings.php` | correctif des réglages d'administration |
+| `legacy/Extension/modules/{Calls,Meetings}/Ext/LogicHooks/upstream-fixes.php` | déclarent le hook des appels et des réunions |
+| `legacy/include/upstream-fixes/ApiParticipant.php` | correctif du calendrier |
 | `tests/` | un test par correctif |
 
 ## Changement de mot de passe (`EmptyEntryPoint`)
@@ -34,10 +37,21 @@ peut enregistrer reste vérifié par SuiteCRM dans ces pages (administrateurs se
 
 **À retirer** quand une version de SuiteCRM lit de nouveau `$_POST`.
 
+## Calendrier et API (`ApiParticipant`)
+
+Le calendrier montre les participants d'un appel ou d'une réunion, pas son responsable. Le
+formulaire de SuiteCRM ajoute son auteur aux participants ; l'API V8 l'oublie, et n'autorise
+que les administrateurs à relier une fiche à un utilisateur. Le correctif fait ce que fait le
+formulaire (`set_accept_status`), dans un seul cas : une **nouvelle** fiche, créée **par
+l'API**, attribuée à **la personne connectée**. Personne d'autre ne peut être ajouté ainsi.
+
+**À retirer** quand l'API d'une version de SuiteCRM ajoute elle-même l'auteur.
+
 ## Données en base
 
-Aucune donnée propre : le second correctif permet seulement à SuiteCRM d'écrire ses propres
-réglages dans la table `config`.
+Aucune donnée propre : le second correctif permet à SuiteCRM d'écrire ses propres réglages dans
+la table `config`, le troisième ajoute une ligne de participant (`calls_users`,
+`meetings_users`) comme le fait le formulaire.
 
 ## Installation et désinstallation
 
