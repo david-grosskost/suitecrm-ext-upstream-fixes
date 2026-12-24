@@ -3,7 +3,8 @@
 Corrige des bugs de SuiteCRM lui-même, en attendant qu'une version de SuiteCRM les
 corrige : le changement de mot de passe demandé à la première connexion s'enregistre, et
 les réglages d'administration rangés dans la table `config` (le nom du système, par
-exemple) sont enfin sauvegardés.
+exemple) sont enfin sauvegardés, et un rendez-vous créé par l'API apparaît dans le calendrier de
+son auteur.
 
 | Fiche | |
 |---|---|
